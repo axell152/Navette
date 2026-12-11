@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { ecrireQuantite, razQuantites } from "@/lib/store";
 
+// IMPORTANT : sans « fetchCache », Next.js 14 met en cache les requêtes POST du driver Neon
+// (même requête = même réponse) et l'application relirait d'anciennes données.
 export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
+export const revalidate = 0;
 
 // PUT { id, qte, unite } : enregistre la quantité (et l'unité choisie, "" = unité par défaut du produit)
 export async function PUT(req: Request) {

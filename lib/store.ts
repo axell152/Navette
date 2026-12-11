@@ -9,7 +9,7 @@ let ready: Promise<void> | null = null;
 function db(): Sql {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("Variable d'environnement DATABASE_URL absente (connexion Neon).");
-  return (sqlInstance ??= neon(url));
+  return (sqlInstance ??= neon(url, { fetchOptions: { cache: "no-store" } }));
 }
 
 async function init() {

@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { lireQuantites, lireStructure, versionStructure } from "@/lib/store";
 
+// IMPORTANT : sans « fetchCache », Next.js 14 met en cache les requêtes POST du driver Neon
+// (même requête = même réponse) et l'application relirait d'anciennes données.
 export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
+export const revalidate = 0;
 
 // GET /api/conso?sv=<version connue> → quantités + structure (la structure n'est renvoyée que si elle a changé)
 export async function GET(req: Request) {

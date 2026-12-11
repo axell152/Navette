@@ -2,7 +2,11 @@ import { NextResponse } from "next/server";
 import { nettoyerStructure } from "@/lib/consommables";
 import { ecrireStructure } from "@/lib/store";
 
+// IMPORTANT : sans « fetchCache », Next.js 14 met en cache les requêtes POST du driver Neon
+// (même requête = même réponse) et l'application relirait d'anciennes données.
 export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
+export const revalidate = 0;
 
 export async function PUT(req: Request) {
   try {
