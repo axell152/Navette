@@ -10,6 +10,7 @@
     "test:pdf": "tsx scripts/test-pdf.ts"
   },
   "dependencies": {
+    "@neondatabase/serverless": "0.10.4",
     "next": "14.2.15",
     "pdfjs-dist": "4.10.38",
     "react": "18.3.1",

@@ -14,6 +14,24 @@ Dépose le stock CEGID (.xlsx ou .csv) et les navettes (bons de préparation PDF
   présente sur plusieurs lignes est signalée « plusieurs lignes » et ses quantités sont additionnées pour le calcul.
 - Tout tourne dans le navigateur : aucun fichier n'est envoyé nulle part.
 
+## Onglet « Formulaire Consommables » (`/consommables`)
+
+Version numérique du formulaire papier de commande de consommables (Graveson).
+
+- Saisie des quantités depuis un téléphone ou un PC (boutons + / −) ; enregistrement automatique, l'ordinateur se met à jour tout seul (toutes les ~4 s).
+- **Imprimer / PDF** : mise en page A4 façon formulaire papier (logo, date, destinataire, signataire). Par défaut seuls les produits demandés sont imprimés ; case à cocher pour tout imprimer. Choisir « Enregistrer au format PDF » dans la fenêtre d'impression.
+- **Modifier le formulaire** : ajouter / supprimer / renommer / réordonner produits et sections, changer les photos, modifier l'en-tête.
+- **Remise à zéro** des quantités après envoi.
+- Les données (formulaire + quantités) sont stockées dans une base **Neon** ; l'onglet Besoin de stock n'en dépend pas.
+
+### Configuration Neon
+
+1. Sur neon.tech : ouvrir le projet, *Connect*, copier la chaîne de connexion.
+2. Vercel, *Settings → Environment Variables* : `DATABASE_URL` = cette chaîne (Production + Preview), puis redéployer.
+3. En local : copier `.env.example` en `.env.local` avec la même valeur.
+
+Les tables (`conso_meta`, `conso_quantites`) se créent toutes seules au premier appel. Tant que personne n'a enregistré de modification, le formulaire affiché est celui du PDF d'origine (`lib/consommables.ts`, photos dans `public/consommables/`).
+
 ## Lancer en local
 
 ```bash
