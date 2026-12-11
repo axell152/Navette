@@ -18,7 +18,7 @@ Dépose le stock CEGID (.xlsx ou .csv) et les navettes (bons de préparation PDF
 
 Version numérique du formulaire papier de commande de consommables (Graveson).
 
-- Saisie des quantités depuis un téléphone ou un PC (boutons + / −) ; enregistrement automatique, l'ordinateur se met à jour tout seul (toutes les ~4 s).
+- Saisie des quantités depuis un téléphone ou un PC (boutons + / −) avec choix de l'unité sur chaque ligne (Carton, Rouleau, Palette…) sans passer par la modification du formulaire ; enregistrement automatique, l'ordinateur se met à jour tout seul (toutes les ~4 s).
 - **Imprimer / PDF** : mise en page A4 façon formulaire papier (logo, date, destinataire, signataire). Par défaut seuls les produits demandés sont imprimés ; case à cocher pour tout imprimer. Choisir « Enregistrer au format PDF » dans la fenêtre d'impression.
 - **Modifier le formulaire** : ajouter / supprimer / renommer / réordonner produits et sections, changer les photos, modifier l'en-tête.
 - **Remise à zéro** des quantités après envoi.

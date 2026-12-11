@@ -16,6 +16,7 @@ async function init() {
   const sql = db();
   await sql`create table if not exists conso_meta (key text primary key, value jsonb not null)`;
   await sql`create table if not exists conso_quantites (id text primary key, qte integer not null, updated_at timestamptz not null default now())`;
+  await sql`alter table conso_quantites add column if not exists unite text`;
 }
 const pret = () => (ready ??= init().catch((e) => { ready = null; throw e; }));
 
@@ -40,18 +41,28 @@ export async function ecrireStructure(s: Structure): Promise<Structure> {
   return out;
 }
 
-export async function lireQuantites(): Promise<Record<string, number>> {
+export type Lignes = { quantites: Record<string, number>; unites: Record<string, string> };
+
+// Une ligne existe dès qu'une quantité > 0 OU une unité choisie à la main est enregistrée.
+export async function lireQuantites(): Promise<Lignes> {
   await pret();
-  const rows = (await db()`select id, qte from conso_quantites where qte > 0`) as { id: string; qte: number }[];
-  return Object.fromEntries(rows.map((r) => [r.id, r.qte]));
+  const rows = (await db()`select id, qte, unite from conso_quantites`) as { id: string; qte: number; unite: string | null }[];
+  const quantites: Record<string, number> = {};
+  const unites: Record<string, string> = {};
+  for (const r of rows) {
+    if (r.qte > 0) quantites[r.id] = r.qte;
+    if (r.unite) unites[r.id] = r.unite;
+  }
+  return { quantites, unites };
 }
 
-export async function ecrireQuantite(id: string, qte: number) {
+export async function ecrireQuantite(id: string, qte: number, unite: string) {
   await pret();
   const q = clampQte(qte);
-  if (q === 0) await db()`delete from conso_quantites where id = ${id}`;
-  else await db()`insert into conso_quantites (id, qte) values (${id}, ${q})
-                  on conflict (id) do update set qte = excluded.qte, updated_at = now()`;
+  const u = unite.trim().slice(0, 40);
+  if (q === 0 && !u) await db()`delete from conso_quantites where id = ${id}`;
+  else await db()`insert into conso_quantites (id, qte, unite) values (${id}, ${q}, ${u || null})
+                  on conflict (id) do update set qte = excluded.qte, unite = excluded.unite, updated_at = now()`;
 }
 
 export async function razQuantites() {

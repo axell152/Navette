@@ -3,14 +3,14 @@ import { ecrireQuantite, razQuantites } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-// PUT { id, qte } : enregistre la quantité d'un produit
+// PUT { id, qte, unite } : enregistre la quantité (et l'unité choisie, "" = unité par défaut du produit)
 export async function PUT(req: Request) {
   try {
-    const { id, qte } = (await req.json()) as { id?: unknown; qte?: unknown };
-    if (typeof id !== "string" || !id || id.length > 60 || typeof qte !== "number") {
+    const { id, qte, unite } = (await req.json()) as { id?: unknown; qte?: unknown; unite?: unknown };
+    if (typeof id !== "string" || !id || id.length > 60 || typeof qte !== "number" || (unite !== undefined && typeof unite !== "string")) {
       return NextResponse.json({ erreur: "Requête invalide." }, { status: 400 });
     }
-    await ecrireQuantite(id, qte);
+    await ecrireQuantite(id, qte, (unite as string | undefined) ?? "");
     return NextResponse.json({ ok: true });
   } catch (e) {
     return NextResponse.json({ erreur: (e as Error).message }, { status: 500 });

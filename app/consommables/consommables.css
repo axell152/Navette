@@ -45,7 +45,8 @@
 .pas .pm:active:not(:disabled) { transform: scale(.95); }
 .pas input { width: 84px; height: 52px; text-align: center; font: inherit; font-size: 22px; font-weight: 700; border: 1.5px solid var(--trait); border-radius: 12px; background: #fff; -moz-appearance: textfield; }
 .pas input:focus { border-color: var(--encre); }
-.pas .unite { color: var(--doux); font-size: 15px; margin-left: 4px; }
+.pas .unite { flex: 1 1 90px; min-width: 0; height: 52px; margin-left: 2px; padding: 0 8px; font: inherit; font-size: 16px; color: var(--encre); background: #fff; border: 1.5px solid var(--trait); border-radius: 12px; cursor: pointer; }
+.pas .unite:focus { border-color: var(--encre); }
 
 @media (min-width: 720px) {
   .conso { padding-top: 32px; }
@@ -54,7 +55,7 @@
   .photo { width: 96px; height: 72px; }
   .pas .pm { width: 44px; height: 44px; font-size: 24px; }
   .pas input { height: 44px; width: 72px; font-size: 20px; }
-  .pas .unite { min-width: 76px; }
+  .pas .unite { flex: none; width: 120px; height: 44px; }
 }
 
 /* Mode modification */
