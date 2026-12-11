@@ -106,3 +106,10 @@ tr.s-inconnue { --c: var(--gris); --t: var(--gris-t); }
   .bar .count { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Onglets */
+.onglets { display: flex; gap: 4px; padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--trait); overflow-x: auto; }
+.onglets a { flex: none; padding: 14px 16px 12px; color: var(--doux); font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap; }
+.onglets a:hover { color: var(--encre); }
+.onglets a.actif { color: var(--encre); border-bottom-color: var(--signal); }
+@media print { .no-print { display: none !important; } }
